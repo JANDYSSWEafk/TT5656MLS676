@@ -1,0 +1,2783 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+#lyrics{
+  position: fixed;                 /* se fija a la pantalla */
+  left: 50%;
+  top: 58%;                        /* queda sobre el tallo */
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-family: "Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 4px;
+  z-index: 200;
+  text-align: center;
+  pointer-events: none;
+  margin: 0;
+}
+
+@media (max-width: 600px){
+  #lyrics{
+    font-size: 14px;
+    top: 52%;
+    letter-spacing: 3px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  /* Estilos específicos para dispositivos con un ancho máximo de 600px */
+  #lyrics {
+      font-size: 14px; /* Reduce el tamaño del texto para dispositivos más pequeños */
+      margin-bottom: 530px;
+      letter-spacing: 3px;
+  }
+
+}
+.titulo {
+  margin-bottom: 180px;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  color: yellow;
+  position: absolute;
+  font-weight: bold;
+  letter-spacing: 10px;
+  opacity: 0;
+  animation: fadeIn 3s ease-in-out forwards;
+  text-align: center;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.night {
+  z-index: -1;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(
+      ellipse at top,
+      transparent 0%,
+      var(--dark-color)
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      var(--dark-color),
+      rgba(145, 233, 255, 0.2)
+    ),
+    repeating-linear-gradient(
+      220deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, rgb(0, 255, 250), rgb(240, 240, 240));
+}
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+  /*margin-bottom: 100px;
+  */
+}
+
+@media only screen and (max-width: 600px) {
+  /* Estilos específicos para dispositivos con un ancho máximo de 600px */
+.flowers {
+      font-size: 14px;
+      margin-bottom: 35%;
+      letter-spacing: 3px;
+      transform: scale(1.0);
+}
+
+}
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+}
+.flower--1 {
+  -webkit-animation: moving-flower-1 4s linear infinite;
+  animation: moving-flower-1 4s linear infinite;
+}
+.flower--1 .flower__line {
+  height: 70vmin;
+  -webkit-animation-delay: 0.3s;
+  animation-delay: 0.3s;
+}
+.flower--1 .flower__line__leaf--1 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+}
+.flower--1 .flower__line__leaf--2 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+}
+.flower--1 .flower__line__leaf--3 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+}
+.flower--1 .flower__line__leaf--4 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+}
+.flower--1 .flower__line__leaf--5 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+}
+.flower--1 .flower__line__leaf--6 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 2s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 2s backwards;
+}
+.flower--2 {
+  left: 50%;
+  transform: rotate(20deg);
+  -webkit-animation: moving-flower-2 4s linear infinite;
+  animation: moving-flower-2 4s linear infinite;
+}
+.flower--2 .flower__line {
+  height: 60vmin;
+  -webkit-animation-delay: 0.6s;
+  animation-delay: 0.6s;
+}
+.flower--2 .flower__line__leaf--1 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+}
+.flower--2 .flower__line__leaf--2 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+}
+.flower--2 .flower__line__leaf--3 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+}
+.flower--2 .flower__line__leaf--4 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+}
+.flower--3 {
+  left: 50%;
+  transform: rotate(-15deg);
+  -webkit-animation: moving-flower-3 4s linear infinite;
+  animation: moving-flower-3 4s linear infinite;
+}
+.flower--3 .flower__line {
+  -webkit-animation-delay: 0.9s;
+  animation-delay: 0.9s;
+}
+.flower--3 .flower__line__leaf--1 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 2.5s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 2.5s backwards;
+}
+.flower--3 .flower__line__leaf--2 {
+  -webkit-animation: blooming-leaf-right var(--fl-speed) 2.3s backwards;
+  animation: blooming-leaf-right var(--fl-speed) 2.3s backwards;
+}
+.flower--3 .flower__line__leaf--3 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+}
+.flower--3 .flower__line__leaf--4 {
+  -webkit-animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
+  animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
+}
+.flower__leafs {
+  position: relative;
+  -webkit-animation: blooming-flower 2s backwards;
+  animation: blooming-flower 2s backwards;
+}
+.flower__leafs--1 {
+  -webkit-animation-delay: 1.1s;
+  animation-delay: 1.1s;
+}
+.flower__leafs--2 {
+  -webkit-animation-delay: 1.4s;
+  animation-delay: 1.4s;
+}
+.flower__leafs--3 {
+  -webkit-animation-delay: 1.7s;
+  animation-delay: 1.7s;
+}
+.flower__leafs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  width: 8vmin;
+  height: 8vmin;
+  background-color: #ff00fb;
+  /* background-color: #fd2525; */
+  filter: blur(10vmin);
+}
+.flower__leaf {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 8vmin;
+  height: 11vmin;
+  border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+  background-color: #253bfd;
+  background-color: #ff00fb;
+  transform-origin: bottom center;
+  opacity: 0.9;
+  box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+}
+.flower__leaf--1 {
+  transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
+}
+.flower__leaf--2 {
+  transform: translate(-50%, -4%) rotateX(40deg);
+}
+.flower__leaf--3 {
+  transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
+}
+.flower__leaf--4 {
+  width: 8vmin;
+  height: 8vmin;
+  transform-origin: bottom left;
+  border-radius: 4vmin 10vmin 4vmin 4vmin;
+  transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+  background-color: #ea58f1;
+  z-index: 1;
+  opacity: 0.8;
+}
+.flower__white-circle {
+  position: absolute;
+  left: -3.5vmin;
+  top: -3vmin;
+  width: 9vmin;
+  height: 4vmin;
+  border-radius: 50%;
+  background-color: #fff;
+}
+.flower__white-circle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      112.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      112.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      22.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      22.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      157.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      67.5deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    linear-gradient(90deg, rgb(123, 0, 121), rgb(101, 0, 103));
+}
+.flower__line {
+  height: 55vmin;
+  width: 1.5vmin;
+  background-image: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.2),
+      transparent,
+      rgba(255, 255, 255, 0.2)
+    ),
+    linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+  -webkit-animation: grow-flower-tree 4s backwards;
+  animation: grow-flower-tree 4s backwards;
+}
+.flower__line__leaf {
+  --w: 7vmin;
+  --h: calc(var(--w) + 2vmin);
+  position: absolute;
+  top: 20%;
+  left: 90%;
+  width: var(--w);
+  height: var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(20, 117, 122, 0.4), #5ed639);
+}
+.flower__line__leaf--1 {
+  transform: rotate(70deg) rotateY(30deg);
+}
+.flower__line__leaf--2 {
+  top: 45%;
+  transform: rotate(70deg) rotateY(30deg);
+}
+.flower__line__leaf--3,
+.flower__line__leaf--4,
+.flower__line__leaf--6 {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: var(--h);
+  border-bottom-right-radius: var(--h);
+  left: -460%;
+  top: 12%;
+  transform: rotate(-70deg) rotateY(30deg);
+}
+.flower__line__leaf--4 {
+  top: 40%;
+}
+.flower__line__leaf--5 {
+  top: 0;
+  transform-origin: left;
+  transform: rotate(70deg) rotateY(30deg) scale(0.6);
+}
+.flower__line__leaf--6 {
+  top: -2%;
+  left: -450%;
+  transform-origin: right;
+  transform: rotate(-70deg) rotateY(30deg) scale(0.6);
+}
+.flower__light {
+  position: absolute;
+  bottom: 0vmin;
+  width: 1vmin;
+  height: 1vmin;
+  background-color: rgb(236, 43, 254);
+  border-radius: 50%;
+  filter: blur(0.2vmin);
+  -webkit-animation: light-ans 4s linear infinite backwards;
+  animation: light-ans 4s linear infinite backwards;
+}
+.flower__light:nth-child(odd) {
+  background-color: #23f0ff;
+}
+.flower__light--1 {
+  left: -2vmin;
+  -webkit-animation-delay: 1s;
+  animation-delay: 1s;
+}
+.flower__light--2 {
+  left: 3vmin;
+  -webkit-animation-delay: 0.5s;
+  animation-delay: 0.5s;
+}
+.flower__light--3 {
+  left: -6vmin;
+  -webkit-animation-delay: 0.3s;
+  animation-delay: 0.3s;
+}
+.flower__light--4 {
+  left: 6vmin;
+  -webkit-animation-delay: 0.9s;
+  animation-delay: 0.9s;
+}
+.flower__light--5 {
+  left: -1vmin;
+  -webkit-animation-delay: 1.5s;
+  animation-delay: 1.5s;
+}
+.flower__light--6 {
+  left: -4vmin;
+  -webkit-animation-delay: 3s;
+  animation-delay: 3s;
+}
+.flower__light--7 {
+  left: 3vmin;
+  -webkit-animation-delay: 2s;
+  animation-delay: 2s;
+}
+.flower__light--8 {
+  left: -6vmin;
+  -webkit-animation-delay: 3.5s;
+  animation-delay: 3.5s;
+}
+.flower__grass {
+  --c: #159faa;
+  --line-w: 1.5vmin;
+  position: absolute;
+  bottom: 12vmin;
+  left: -7vmin;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 20;
+  transform-origin: bottom center;
+  transform: rotate(-48deg) rotateY(40deg);
+}
+.flower__grass--1 {
+  -webkit-animation: moving-grass 2s linear infinite;
+  animation: moving-grass 2s linear infinite;
+}
+.flower__grass--2 {
+  left: 2vmin;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  -webkit-animation: moving-grass--2 1.5s linear infinite;
+  animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--top {
+  width: 7vmin;
+  height: 10vmin;
+  border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center;
+  transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px;
+  width: var(--line-w);
+  height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin;
+  position: absolute;
+  width: calc(var(--size) * 2.1);
+  height: var(--size);
+  border-top-left-radius: var(--size);
+  border-top-right-radius: var(--size);
+  background-image: linear-gradient(
+    to top,
+    transparent,
+    transparent 30%,
+    var(--c)
+  );
+  z-index: 100;
+}
+.flower__grass__leaf--1 {
+  top: -6%;
+  left: 30%;
+  --size: 6vmin;
+  transform: rotate(-20deg);
+  -webkit-animation: growing-grass-ans--1 2s 2.6s backwards;
+  animation: growing-grass-ans--1 2s 2.6s backwards;
+}
+@-webkit-keyframes growing-grass-ans--1 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-20deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--1 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-20deg) scale(0);
+  }
+}
+.flower__grass__leaf--2 {
+  top: -5%;
+  left: -110%;
+  --size: 6vmin;
+  transform: rotate(10deg);
+  -webkit-animation: growing-grass-ans--2 2s 2.4s linear backwards;
+  animation: growing-grass-ans--2 2s 2.4s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--2 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--2 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+.flower__grass__leaf--3 {
+  top: 5%;
+  left: 60%;
+  --size: 8vmin;
+  transform: rotate(-18deg) rotateX(-20deg);
+  -webkit-animation: growing-grass-ans--3 2s 2.2s linear backwards;
+  animation: growing-grass-ans--3 2s 2.2s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--3 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-18deg) rotateX(-20deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--3 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-18deg) rotateX(-20deg) scale(0);
+  }
+}
+.flower__grass__leaf--4 {
+  top: 6%;
+  left: -135%;
+  --size: 8vmin;
+  transform: rotate(2deg);
+  -webkit-animation: growing-grass-ans--4 2s 2s linear backwards;
+  animation: growing-grass-ans--4 2s 2s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--4 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(2deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--4 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(2deg) scale(0);
+  }
+}
+.flower__grass__leaf--5 {
+  top: 20%;
+  left: 60%;
+  --size: 10vmin;
+  transform: rotate(-24deg) rotateX(-20deg);
+  -webkit-animation: growing-grass-ans--5 2s 1.8s linear backwards;
+  animation: growing-grass-ans--5 2s 1.8s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--5 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-24deg) rotateX(-20deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--5 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-24deg) rotateX(-20deg) scale(0);
+  }
+}
+.flower__grass__leaf--6 {
+  top: 22%;
+  left: -180%;
+  --size: 10vmin;
+  transform: rotate(10deg);
+  -webkit-animation: growing-grass-ans--6 2s 1.6s linear backwards;
+  animation: growing-grass-ans--6 2s 1.6s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--6 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--6 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+.flower__grass__leaf--7 {
+  top: 39%;
+  left: 70%;
+  --size: 10vmin;
+  transform: rotate(-10deg);
+  -webkit-animation: growing-grass-ans--7 2s 1.4s linear backwards;
+  animation: growing-grass-ans--7 2s 1.4s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--7 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-10deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--7 {
+  0% {
+    transform-origin: bottom left;
+    transform: rotate(-10deg) scale(0);
+  }
+}
+.flower__grass__leaf--8 {
+  top: 40%;
+  left: -215%;
+  --size: 11vmin;
+  transform: rotate(10deg);
+  -webkit-animation: growing-grass-ans--8 2s 1.2s linear backwards;
+  animation: growing-grass-ans--8 2s 1.2s linear backwards;
+}
+@-webkit-keyframes growing-grass-ans--8 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+@keyframes growing-grass-ans--8 {
+  0% {
+    transform-origin: bottom right;
+    transform: rotate(10deg) scale(0);
+  }
+}
+.flower__grass__overlay {
+  position: absolute;
+  top: -10%;
+  right: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  filter: blur(1.5vmin);
+  z-index: 100;
+}
+.flower__g-long {
+  --w: 2vmin;
+  --h: 6vmin;
+  --c: #159faa;
+  position: absolute;
+  bottom: 10vmin;
+  left: -3vmin;
+  transform-origin: bottom center;
+  transform: rotate(-30deg) rotateY(-20deg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  -webkit-animation: flower-g-long-ans 3s linear infinite;
+  animation: flower-g-long-ans 3s linear infinite;
+}
+@-webkit-keyframes flower-g-long-ans {
+  0%,
+  100% {
+    transform: rotate(-30deg) rotateY(-20deg);
+  }
+  50% {
+    transform: rotate(-32deg) rotateY(-20deg);
+  }
+}
+@keyframes flower-g-long-ans {
+  0%,
+  100% {
+    transform: rotate(-30deg) rotateY(-20deg);
+  }
+  50% {
+    transform: rotate(-32deg) rotateY(-20deg);
+  }
+}
+.flower__g-long__top {
+  top: calc(var(--h) * -1);
+  width: calc(var(--w) + 1vmin);
+  height: var(--h);
+  border-top-right-radius: 100%;
+  border-right: 0.7vmin solid var(--c);
+  transform: translate(-0.7vmin, 1vmin);
+}
+.flower__g-long__bottom {
+  width: var(--w);
+  height: 50vmin;
+  transform-origin: bottom center;
+  background-image: linear-gradient(to top, transparent 30%, var(--c));
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+  -webkit-clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+  clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+}
+.flower__g-right {
+  position: absolute;
+  bottom: 6vmin;
+  left: -2vmin;
+  transform-origin: bottom left;
+  transform: rotate(20deg);
+}
+.flower__g-right .leaf {
+  width: 30vmin;
+  height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--dark-color) 60%
+  );
+  -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+}
+.flower__g-right--1 {
+  -webkit-animation: flower-g-right-ans 2.5s linear infinite;
+  animation: flower-g-right-ans 2.5s linear infinite;
+}
+.flower__g-right--2 {
+  left: 5vmin;
+  transform: rotateY(-180deg);
+  -webkit-animation: flower-g-right-ans--2 3s linear infinite;
+  animation: flower-g-right-ans--2 3s linear infinite;
+}
+.flower__g-right--2 .leaf {
+  height: 75vmin;
+  filter: blur(0.3vmin);
+  opacity: 0.8;
+}
+@-webkit-keyframes flower-g-right-ans {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(24deg) rotateX(-20deg);
+  }
+}
+@keyframes flower-g-right-ans {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(24deg) rotateX(-20deg);
+  }
+}
+@-webkit-keyframes flower-g-right-ans--2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg);
+  }
+}
+@keyframes flower-g-right-ans--2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg);
+  }
+}
+.flower__g-front {
+  position: absolute;
+  bottom: 6vmin;
+  left: 2.5vmin;
+  z-index: 100;
+  transform-origin: bottom center;
+  transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+  -webkit-animation: flower__g-front-ans 2s linear infinite;
+  animation: flower__g-front-ans 2s linear infinite;
+}
+@-webkit-keyframes flower__g-front-ans {
+  0%,
+  100% {
+    transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+  }
+}
+@keyframes flower__g-front-ans {
+  0%,
+  100% {
+    transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+  }
+}
+.flower__g-front__line {
+  width: 0.3vmin;
+  height: 20vmin;
+  background-image: linear-gradient(
+    to top,
+    transparent,
+    #079097,
+    transparent 100%
+  );
+  position: relative;
+}
+.flower__g-front__leaf-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: bottom left;
+  transform: rotate(10deg);
+}
+.flower__g-front__leaf-wrapper:nth-child(even) {
+  left: 0vmin;
+  transform: rotateY(-180deg) rotate(5deg);
+  -webkit-animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+  animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper:nth-child(odd) {
+  -webkit-animation: flower__g-front__leaf-ans 1s ease-in backwards;
+  animation: flower__g-front__leaf-ans 1s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper--1 {
+  top: -8vmin;
+  transform: scale(0.7);
+  -webkit-animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important;
+  animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important;
+}
+.flower__g-front__leaf-wrapper--2 {
+  top: -8vmin;
+  transform: rotateY(-180deg) scale(0.7) !important;
+  -webkit-animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+  animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+}
+.flower__g-front__leaf-wrapper--3 {
+  top: -3vmin;
+  -webkit-animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards;
+  animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper--4 {
+  top: -3vmin;
+  transform: rotateY(-180deg) scale(0.9) !important;
+  -webkit-animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+  animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+}
+@-webkit-keyframes flower__g-front__leaf-left-ans-2 {
+  0% {
+    transform: rotateY(-180deg) scale(0);
+  }
+}
+@keyframes flower__g-front__leaf-left-ans-2 {
+  0% {
+    transform: rotateY(-180deg) scale(0);
+  }
+}
+.flower__g-front__leaf-wrapper--5,
+.flower__g-front__leaf-wrapper--6 {
+  top: 2vmin;
+}
+.flower__g-front__leaf-wrapper--7,
+.flower__g-front__leaf-wrapper--8 {
+  top: 6.5vmin;
+}
+.flower__g-front__leaf-wrapper--2 {
+  -webkit-animation-delay: 5.2s !important;
+  animation-delay: 5.2s !important;
+}
+.flower__g-front__leaf-wrapper--3 {
+  -webkit-animation-delay: 4.9s !important;
+  animation-delay: 4.9s !important;
+}
+.flower__g-front__leaf-wrapper--5 {
+  -webkit-animation-delay: 4.3s !important;
+  animation-delay: 4.3s !important;
+}
+.flower__g-front__leaf-wrapper--6 {
+  -webkit-animation-delay: 4.1s !important;
+  animation-delay: 4.1s !important;
+}
+.flower__g-front__leaf-wrapper--7 {
+  -webkit-animation-delay: 3.8s !important;
+  animation-delay: 3.8s !important;
+}
+.flower__g-front__leaf-wrapper--8 {
+  -webkit-animation-delay: 3.5s !important;
+  animation-delay: 3.5s !important;
+}
+@-webkit-keyframes flower__g-front__leaf-ans {
+  0% {
+    transform: rotate(10deg) scale(0);
+  }
+}
+@keyframes flower__g-front__leaf-ans {
+  0% {
+    transform: rotate(10deg) scale(0);
+  }
+}
+@-webkit-keyframes flower__g-front__leaf-left-ans {
+  0% {
+    transform: rotateY(-180deg) rotate(5deg) scale(0);
+  }
+}
+@keyframes flower__g-front__leaf-left-ans {
+  0% {
+    transform: rotateY(-180deg) rotate(5deg) scale(0);
+  }
+}
+.flower__g-front__leaf {
+  width: 10vmin;
+  height: 10vmin;
+  border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184deg, 97%, 58%, 0.2);
+  background-image: linear-gradient(
+      to bottom left,
+      transparent,
+      var(--dark-color)
+    ),
+    linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom right,
+    #159faa 50%,
+    transparent 50%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom right,
+    #159faa 50%,
+    transparent 50%,
+    transparent
+  );
+}
+.flower__g-fr {
+  position: absolute;
+  bottom: -4vmin;
+  left: vmin;
+  transform-origin: bottom left;
+  z-index: 10;
+  -webkit-animation: flower__g-fr-ans 2s linear infinite;
+  animation: flower__g-fr-ans 2s linear infinite;
+}
+@-webkit-keyframes flower__g-fr-ans {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes flower__g-fr-ans {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.flower__g-fr .leaf {
+  width: 30vmin;
+  height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+  position: relative;
+  z-index: 1;
+}
+.flower__g-fr__leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10vmin;
+  height: 10vmin;
+  border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184deg, 97%, 58%, 0.2);
+  background-image: linear-gradient(
+      to bottom left,
+      transparent,
+      var(--dark-color) 98%
+    ),
+    linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(
+    135deg,
+    #159faa 40%,
+    transparent 50%,
+    transparent
+  );
+}
+.flower__g-fr__leaf--1 {
+  left: 20vmin;
+  transform: rotate(45deg);
+  -webkit-animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards;
+  animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards;
+}
+@-webkit-keyframes flower__g-fr-leaft-ans-1 {
+  0% {
+    transform-origin: left;
+    transform: rotate(45deg) scale(0);
+  }
+}
+@keyframes flower__g-fr-leaft-ans-1 {
+  0% {
+    transform-origin: left;
+    transform: rotate(45deg) scale(0);
+  }
+}
+.flower__g-fr__leaf--2 {
+  left: 12vmin;
+  top: -7vmin;
+  transform: rotate(25deg) rotateY(-180deg);
+  -webkit-animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards;
+  animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards;
+}
+.flower__g-fr__leaf--3 {
+  left: 15vmin;
+  top: 6vmin;
+  transform: rotate(55deg);
+  -webkit-animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards;
+  animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards;
+}
+.flower__g-fr__leaf--4 {
+  left: 6vmin;
+  top: -2vmin;
+  transform: rotate(25deg) rotateY(-180deg);
+  -webkit-animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards;
+  animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards;
+}
+.flower__g-fr__leaf--5 {
+  left: 10vmin;
+  top: 14vmin;
+  transform: rotate(55deg);
+  -webkit-animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards;
+  animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards;
+}
+@-webkit-keyframes flower__g-fr-leaft-ans-5 {
+  0% {
+    transform-origin: left;
+    transform: rotate(55deg) scale(0);
+  }
+}
+@keyframes flower__g-fr-leaft-ans-5 {
+  0% {
+    transform-origin: left;
+    transform: rotate(55deg) scale(0);
+  }
+}
+.flower__g-fr__leaf--6 {
+  left: 0vmin;
+  top: 6vmin;
+  transform: rotate(25deg) rotateY(-180deg);
+  -webkit-animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards;
+  animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards;
+}
+@-webkit-keyframes flower__g-fr-leaft-ans-6 {
+  0% {
+    transform-origin: right;
+    transform: rotate(25deg) rotateY(-180deg) scale(0);
+  }
+}
+@keyframes flower__g-fr-leaft-ans-6 {
+  0% {
+    transform-origin: right;
+    transform: rotate(25deg) rotateY(-180deg) scale(0);
+  }
+}
+.flower__g-fr__leaf--7 {
+  left: 5vmin;
+  top: 22vmin;
+  transform: rotate(45deg);
+  -webkit-animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards;
+  animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards;
+}
+@-webkit-keyframes flower__g-fr-leaft-ans-7 {
+  0% {
+    transform-origin: left;
+    transform: rotate(45deg) scale(0);
+  }
+}
+@keyframes flower__g-fr-leaft-ans-7 {
+  0% {
+    transform-origin: left;
+    transform: rotate(45deg) scale(0);
+  }
+}
+.flower__g-fr__leaf--8 {
+  left: -4vmin;
+  top: 15vmin;
+  transform: rotate(15deg) rotateY(-180deg);
+  -webkit-animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards;
+  animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards;
+}
+@-webkit-keyframes flower__g-fr-leaft-ans-8 {
+  0% {
+    transform-origin: right;
+    transform: rotate(15deg) rotateY(-180deg) scale(0);
+  }
+}
+@keyframes flower__g-fr-leaft-ans-8 {
+  0% {
+    transform-origin: right;
+    transform: rotate(15deg) rotateY(-180deg) scale(0);
+  }
+}
+
+.long-g {
+  position: absolute;
+  bottom: 25vmin;
+  left: -42vmin;
+  transform-origin: bottom left;
+}
+.long-g--1 {
+  bottom: 0vmin;
+  transform: scale(0.8) rotate(-5deg);
+}
+.long-g--1 .leaf {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 40%,
+    #079097 80%
+  ) !important;
+}
+.long-g--1 .leaf--1 {
+  --w: 5vmin;
+  --h: 60vmin;
+  left: -2vmin;
+  transform: rotate(3deg) rotateY(-180deg);
+}
+.long-g--2,
+.long-g--3 {
+  bottom: -3vmin;
+  left: -35vmin;
+  transform-origin: center;
+  transform: scale(0.6) rotateX(60deg);
+}
+.long-g--2 .leaf,
+.long-g--3 .leaf {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 50%,
+    #079097 80%
+  ) !important;
+}
+.long-g--2 .leaf--1,
+.long-g--3 .leaf--1 {
+  left: -1vmin;
+  transform: rotateY(-180deg);
+}
+.long-g--3 {
+  left: -17vmin;
+  bottom: 0vmin;
+}
+.long-g--3 .leaf {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 40%,
+    #079097 80%
+  ) !important;
+}
+.long-g--4 {
+  left: 25vmin;
+  bottom: -3vmin;
+  transform-origin: center;
+  transform: scale(0.6) rotateX(60deg);
+}
+.long-g--4 .leaf {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 50%,
+    #079097 80%
+  ) !important;
+}
+.long-g--5 {
+  left: 42vmin;
+  bottom: 0vmin;
+  transform: scale(0.8) rotate(2deg);
+}
+.long-g--6 {
+  left: 0vmin;
+  bottom: -20vmin;
+  z-index: 100;
+  filter: blur(0.3vmin);
+  transform: scale(0.8) rotate(2deg);
+}
+.long-g--7 {
+  left: 35vmin;
+  bottom: 20vmin;
+  z-index: -1;
+  filter: blur(0.3vmin);
+  transform: scale(0.6) rotate(2deg);
+  opacity: 0.7;
+}
+.long-g .leaf {
+  --w: 15vmin;
+  --h: 40vmin;
+  --c: #1aaa15;
+  position: absolute;
+  bottom: 0;
+  width: var(--w);
+  height: var(--h);
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid var(--c);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 20%,
+    var(--dark-color)
+  );
+  transform-origin: bottom center;
+}
+.long-g .leaf--0 {
+  left: 2vmin;
+  -webkit-animation: leaf-ans-1 4s linear infinite;
+  animation: leaf-ans-1 4s linear infinite;
+}
+.long-g .leaf--1 {
+  --w: 5vmin;
+  --h: 60vmin;
+  -webkit-animation: leaf-ans-1 4s linear infinite;
+  animation: leaf-ans-1 4s linear infinite;
+}
+.long-g .leaf--2 {
+  --w: 10vmin;
+  --h: 40vmin;
+  left: -0.5vmin;
+  bottom: 5vmin;
+  transform-origin: bottom left;
+  transform: rotateY(-180deg);
+  -webkit-animation: leaf-ans-2 3s linear infinite;
+  animation: leaf-ans-2 3s linear infinite;
+}
+.long-g .leaf--3 {
+  --w: 5vmin;
+  --h: 30vmin;
+  left: -1vmin;
+  bottom: 3.2vmin;
+  transform-origin: bottom left;
+  transform: rotate(-10deg) rotateY(-180deg);
+  -webkit-animation: leaf-ans-3 3s linear infinite;
+  animation: leaf-ans-3 3s linear infinite;
+}
+
+@-webkit-keyframes leaf-ans-1 {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+@keyframes leaf-ans-1 {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+@-webkit-keyframes leaf-ans-2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(5deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotate(0deg) scale(1.1);
+  }
+}
+@keyframes leaf-ans-2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(5deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotate(0deg) scale(1.1);
+  }
+}
+@-webkit-keyframes leaf-ans-3 {
+  0%,
+  100% {
+    transform: rotate(-10deg) rotateY(-180deg);
+  }
+  50% {
+    transform: rotate(-20deg) rotateY(-180deg);
+  }
+}
+@keyframes leaf-ans-3 {
+  0%,
+  100% {
+    transform: rotate(-10deg) rotateY(-180deg);
+  }
+  50% {
+    transform: rotate(-20deg) rotateY(-180deg);
+  }
+}
+.grow-ans {
+  -webkit-animation: grow-ans 2s var(--d) backwards;
+  animation: grow-ans 2s var(--d) backwards;
+}
+
+@-webkit-keyframes grow-ans {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes grow-ans {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+@-webkit-keyframes light-ans {
+  0% {
+    opacity: 0;
+    transform: translateY(0vmin);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-5vmin) translateX(-2vmin);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-15vmin) translateX(2vmin);
+    filter: blur(0.2vmin);
+  }
+  75% {
+    transform: translateY(-20vmin) translateX(-2vmin);
+    filter: blur(0.2vmin);
+  }
+  100% {
+    transform: translateY(-30vmin);
+    opacity: 0;
+    filter: blur(1vmin);
+  }
+}
+@keyframes light-ans {
+  0% {
+    opacity: 0;
+    transform: translateY(0vmin);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-5vmin) translateX(-2vmin);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-15vmin) translateX(2vmin);
+    filter: blur(0.2vmin);
+  }
+  75% {
+    transform: translateY(-20vmin) translateX(-2vmin);
+    filter: blur(0.2vmin);
+  }
+  100% {
+    transform: translateY(-30vmin);
+    opacity: 0;
+    filter: blur(1vmin);
+  }
+}
+@-webkit-keyframes moving-flower-1 {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes moving-flower-1 {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+@-webkit-keyframes moving-flower-2 {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes moving-flower-2 {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@-webkit-keyframes moving-flower-3 {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(-20deg) rotateY(-10deg);
+  }
+}
+@keyframes moving-flower-3 {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(-20deg) rotateY(-10deg);
+  }
+}
+@-webkit-keyframes blooming-leaf-right {
+  0% {
+    transform-origin: left;
+    transform: rotate(70deg) rotateY(30deg) scale(0);
+  }
+}
+@keyframes blooming-leaf-right {
+  0% {
+    transform-origin: left;
+    transform: rotate(70deg) rotateY(30deg) scale(0);
+  }
+}
+@-webkit-keyframes blooming-leaf-left {
+  0% {
+    transform-origin: right;
+    transform: rotate(-70deg) rotateY(30deg) scale(0);
+  }
+}
+@keyframes blooming-leaf-left {
+  0% {
+    transform-origin: right;
+    transform: rotate(-70deg) rotateY(30deg) scale(0);
+  }
+}
+@-webkit-keyframes grow-flower-tree {
+  0% {
+    height: 0;
+    border-radius: 1vmin;
+  }
+}
+@keyframes grow-flower-tree {
+  0% {
+    height: 0;
+    border-radius: 1vmin;
+  }
+}
+@-webkit-keyframes blooming-flower {
+  0% {
+    transform: scale(0);
+  }
+}
+@keyframes blooming-flower {
+  0% {
+    transform: scale(0);
+  }
+}
+@-webkit-keyframes moving-grass {
+  0%,
+  100% {
+    transform: rotate(-48deg) rotateY(40deg);
+  }
+  50% {
+    transform: rotate(-50deg) rotateY(40deg);
+  }
+}
+@keyframes moving-grass {
+  0%,
+  100% {
+    transform: rotate(-48deg) rotateY(40deg);
+  }
+  50% {
+    transform: rotate(-50deg) rotateY(40deg);
+  }
+}
+@-webkit-keyframes moving-grass--2 {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  }
+  50% {
+    transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+  }
+}
+@keyframes moving-grass--2 {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  }
+  50% {
+    transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+  }
+}
+.growing-grass {
+  -webkit-animation: growing-grass-ans 1s 2s backwards;
+  animation: growing-grass-ans 1s 2s backwards;
+}
+
+@-webkit-keyframes growing-grass-ans {
+  0% {
+    transform: scale(0);
+  }
+}
+
+@keyframes growing-grass-ans {
+  0% {
+    transform: scale(0);
+  }
+}
+.container * {
+  -webkit-animation-play-state: paused !important;
+  animation-play-state: paused !important;
+}
+
+
+
+body, h1, p {
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2em;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+
+@media screen and (max-width: 600px) {
+
+  h1 {
+      font-size: 1.5em;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  h1 {
+      font-size: 1.8em;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+
+  h1 {
+      font-size: 2em;
+  }
+}
+
+.flower__leaf {
+  background-color: white !important;
+  opacity: 1 !important;
+  box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.9) !important;
+}
+
+
+.flower__leaf--4 {
+  background-color: white !important;
+  opacity: 1 !important;
+}
+
+
+.flower__leafs::after {
+  background-color: white !important;
+}
+
+
+.flower__white-circle {
+  background-color: #23f0ff !important;
+}
+
+
+.flower__white-circle::after {
+  background-image: linear-gradient(
+    90deg,
+    #23f0ff,
+    #39c6d6
+  ) !important;
+}
+
+.flower__light {
+  background-color: white !important;
+  box-shadow: 0 0 1vmin rgba(255, 255, 255, 0.9) !important;
+}
+
+.flower__light:nth-child(odd) {
+  background-color: #23f0ff !important;
+  box-shadow: 0 0 1.2vmin rgba(35, 240, 255, 0.9) !important;
+}
+.flower__light {
+  background-color: white !important;
+  box-shadow: 0 0 1vmin rgba(255, 255, 255, 0.9) !important;
+}
+
+.flower__light:nth-child(odd) {
+  background-color: #23f0ff !important;
+  box-shadow: 0 0 1.2vmin rgba(35, 240, 255, 0.9) !important;
+}
+
+.flower__leaf {
+  background-color: white !important;
+  opacity: 1 !important;
+  box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.9) !important;
+}
+
+.flower__leaf--4 {
+  background-color: white !important;
+  opacity: 1 !important;
+}
+
+.flower__leafs::after {
+  background-color: white !important;
+}
+
+.flower__white-circle {
+  background-color: #23f0ff !important;
+}
+
+
+.flower__white-circle::after {
+  background-image: linear-gradient(
+    90deg,
+    #23f0ff,
+    #39c6d6
+  ) !important;
+}
+
+.flower__light {
+  background-color: white !important;
+  box-shadow: 0 0 1vmin rgba(255, 255, 255, 0.9) !important;
+}
+
+.flower__light:nth-child(odd) {
+  background-color: #23f0ff !important;
+  box-shadow: 0 0 1.2vmin rgba(35, 240, 255, 0.9) !important;
+}
+
+
+
+.container *{
+  -webkit-animation-play-state: running !important;
+  animation-play-state: running !important;
+}
+
+
+.totoro-run{
+  position: fixed;
+  width: 520px; 
+  height: auto;
+  z-index: 9999;
+  pointer-events: none;
+  display: block;
+  transform-origin: bottom;
+}
+
+
+.totoro-left{
+  bottom: 0;
+  left: 0;
+  animation: floatLeft 5s ease-in-out infinite;
+}
+
+
+.totoro-right{
+  bottom: 0;
+  right: 0;
+  animation: floatRight 4s ease-in-out infinite;
+}
+
+
+@keyframes floatLeft{
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-22px); }
+}
+
+@keyframes floatRight{
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-18px); }
+}
+
+
+@media (max-width: 600px){
+  .totoro-run{ width: 180px; }
+}
+.valentin-text{
+  position: absolute;
+  bottom: 4vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.2vmin;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #4cc6d4;
+  text-shadow:
+    0 0 6px rgba(76, 198, 212, 0.9),
+    0 0 14px rgba(76, 198, 212, 0.65),
+    0 0 26px rgba(76, 198, 212, 0.35);
+  z-index: 20;
+  pointer-events: none;
+
+  /* ✅ AQUÍ VA LA ANIMACIÓN */
+  animation: breatheGlow 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ✅ EL KEYFRAMES VA AFUERA, NO ADENTRO */
+@keyframes breatheGlow{
+  0%{
+    transform: translateX(-50%) scale(1);
+    text-shadow:
+      0 0 6px rgba(76, 198, 212, 0.7),
+      0 0 14px rgba(76, 198, 212, 0.45),
+      0 0 24px rgba(76, 198, 212, 0.25);
+  }
+  50%{
+    transform: translateX(-50%) scale(1.06);
+    text-shadow:
+      0 0 10px rgba(76, 198, 212, 1),
+      0 0 22px rgba(76, 198, 212, 0.75),
+      0 0 36px rgba(76, 198, 212, 0.45);
+  }
+  100%{
+    transform: translateX(-50%) scale(1);
+    text-shadow:
+      0 0 6px rgba(76, 198, 212, 0.7),
+      0 0 14px rgba(76, 198, 212, 0.45),
+      0 0 24px rgba(76, 198, 212, 0.25);
+  }
+}
+
+.flowers{
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.18));
+}
+
+/* ====== FULLSCREEN (evita franjas blancas) ====== */
+html, body{
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #000 !important;
+  overflow: hidden;
+}
+
+/* Tu .container existe en HTML: lo hacemos pantalla completa */
+.container{
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ====== ACOMODO RAMITO (sin pelear con las animaciones) ====== */
+.flowers{
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 100vh;
+  transform: translateX(-50%) scale(0.92);
+  z-index: 10;
+}
+
+/* wrapper = posiciona; la flor interna sigue animándose */
+.flower-wrap{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+/* MUY IMPORTANTE: quita el left:50% de .flower--2 y .flower--3, y el bottom del .flower base */
+.flower-wrap .flower{
+  position: relative;
+  left: 0 !important;
+  bottom: 0 !important;
+}
+
+/* 4 flores juntitas como en la foto */
+.flower-wrap--1{ transform: translateX(-18vmin) rotate(-10deg); }
+.flower-wrap--2{ transform: translateX(-6vmin) rotate(-3deg); }
+.flower-wrap--3{ transform: translateX(6vmin) rotate(4deg); }
+.flower-wrap--4{ transform: translateX(18vmin) rotate(10deg); }
+
+/* alturas para que se vea “ramito” */
+.flower-wrap--1 .flower__line{ height: 52vmin; }
+.flower-wrap--2 .flower__line{ height: 56vmin; }
+.flower-wrap--3 .flower__line{ height: 56vmin; }
+.flower-wrap--4 .flower__line{ height: 52vmin; }
+
+/* FLOR 4 usa la animación de la 2 para que combine */
+.flower--4{
+  animation: moving-flower-2 4s linear infinite;
+}
+
+/* ====== BURBUJAS (si no las tenías en CSS) ====== */
+.bubbles{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -10%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(120,255,220,0.14);
+  box-shadow: 0 0 18px rgba(120,255,220,0.22);
+  animation: bubble-up 18s linear infinite;
+}
+
+.bubbles span:nth-child(1){ left: 10%; animation-duration: 16s; width: 12px; height: 12px; }
+.bubbles span:nth-child(2){ left: 20%; animation-duration: 22s; }
+.bubbles span:nth-child(3){ left: 33%; animation-duration: 19s; width: 10px; height: 10px; }
+.bubbles span:nth-child(4){ left: 45%; animation-duration: 24s; }
+.bubbles span:nth-child(5){ left: 58%; animation-duration: 20s; width: 14px; height: 14px; }
+.bubbles span:nth-child(6){ left: 70%; animation-duration: 26s; }
+.bubbles span:nth-child(7){ left: 82%; animation-duration: 18s; width: 11px; height: 11px; }
+.bubbles span:nth-child(8){ left: 92%; animation-duration: 23s; }
+.bubbles span:nth-child(9){ left: 6%;  animation-duration: 27s; width: 9px; height: 9px; }
+.bubbles span:nth-child(10){ left: 40%; animation-duration: 21s; }
+.bubbles span:nth-child(11){ left: 55%; animation-duration: 17s; width: 13px; height: 13px; }
+.bubbles span:nth-child(12){ left: 76%; animation-duration: 25s; width: 10px; height: 10px; }
+
+@keyframes bubble-up{
+  0%{ transform: translateY(0) scale(0.9); opacity: 0; }
+  15%{ opacity: 1; }
+  100%{ transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+/* ====== REACTIVA ANIMACIONES (tú tienes paused al final) ====== */
+.container *{
+  animation-play-state: running !important;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+/* ✅ QUITAR BARRAS / CUADRO CENTRAL - FULLSCREEN REAL */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #000;
+}
+
+/* tu contenedor debe cubrir toda la pantalla */
+.container {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+}
+
+/* el fondo night debe cubrir TODO */
+.night {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* por si algún estilo limita el “lienzo” */
+.flowers {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) scale(0.9);
+}
+
+/* burbujas a pantalla completa */
+.bubbles {
+  position: fixed !important;
+  inset: 0 !important;
+}
+window.onload = () => {
+  document.body.classList.remove("not-loaded");
+};
+/* ===========================
+   ✨ BURBUJAS MÁS MÁGICAS
+   =========================== */
+.bubbles{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -10vmin;
+  width: 0.9vmin;
+  height: 0.9vmin;
+  border-radius: 50%;
+  background: rgba(180, 255, 255, 0.9);
+  filter: blur(0.2vmin);
+  animation: bubble-float 12s linear infinite;
+  opacity: 0;
+}
+
+.bubbles span.small{
+  width: 0.6vmin;
+  height: 0.6vmin;
+  opacity: 0.7;
+  animation-duration: 16s;
+}
+
+.bubbles span.tiny{
+  width: 0.35vmin;
+  height: 0.35vmin;
+  opacity: 0.55;
+  animation-duration: 22s;
+}
+
+@keyframes bubble-float{
+  0%{ transform: translateY(0) translateX(0); opacity: 0; }
+  20%{ opacity: 1; }
+  100%{ transform: translateY(-110vh) translateX(4vmin); opacity: 0; }
+}
+
+/* posiciones (si hay más spans, los que no tengan regla igual aparecen pero al inicio) */
+.bubbles span:nth-child(1){ left: 4%;  animation-delay: 0s; }
+.bubbles span:nth-child(2){ left: 10%; animation-delay: 2s; }
+.bubbles span:nth-child(3){ left: 16%; animation-delay: 5s; }
+.bubbles span:nth-child(4){ left: 22%; animation-delay: 1s; }
+.bubbles span:nth-child(5){ left: 28%; animation-delay: 7s; }
+.bubbles span:nth-child(6){ left: 34%; animation-delay: 3s; }
+.bubbles span:nth-child(7){ left: 40%; animation-delay: 9s; }
+.bubbles span:nth-child(8){ left: 46%; animation-delay: 4s; }
+.bubbles span:nth-child(9){ left: 52%; animation-delay: 6s; }
+.bubbles span:nth-child(10){ left: 58%; animation-delay: 8s; }
+.bubbles span:nth-child(11){ left: 64%; animation-delay: 2.5s; }
+.bubbles span:nth-child(12){ left: 70%; animation-delay: 10s; }
+.bubbles span:nth-child(13){ left: 76%; animation-delay: 5.5s; }
+.bubbles span:nth-child(14){ left: 82%; animation-delay: 11s; }
+.bubbles span:nth-child(15){ left: 88%; animation-delay: 7.5s; }
+.bubbles span:nth-child(16){ left: 94%; animation-delay: 9.5s; }
+
+/* ===========================
+   🌿 PASTO SIMÉTRICO (LADO/LADO)
+   =========================== */
+.grass-side{
+  bottom: 7vmin;           /* nace más abajo */
+  transform: scale(1.35) rotate(-48deg) rotateY(40deg);
+  opacity: 0.9;
+}
+
+.grass-left{ left: -28vmin !important; }
+.grass-right{ left: 28vmin !important; }
+
+/* ===========================
+   🍃 HELECHOS A ESQUINAS
+   =========================== */
+.fern{
+  position: absolute;
+  bottom: -6vmin;          /* nacen abajo */
+  z-index: 6;              /* detrás de flores pero delante del fondo */
+  filter: blur(0.2vmin);
+  opacity: 0.95;
+}
+
+.fern .leaf{
+  height: 70vmin;          /* MÁS LARGO */
+}
+
+/* 2 hacia arriba-izquierda */
+.fern-left-1{
+  left: -55vmin;
+  transform: scale(1.1) rotate(-18deg);
+}
+
+.fern-left-2{
+  left: -35vmin;
+  transform: scale(1.25) rotate(-28deg);
+}
+
+/* 2 hacia arriba-derecha */
+.fern-right-1{
+  left: 35vmin;
+  transform: scale(1.25) rotate(28deg) rotateY(-180deg);
+}
+
+.fern-right-2{
+  left: 55vmin;
+  transform: scale(1.1) rotate(18deg) rotateY(-180deg);
+}
+
+/* ===========================
+   ✅ NO PAUSAR ANIMACIONES
+   (si tu main.css tiene paused, esto lo pisa)
+   =========================== */
+.container *{
+  animation-play-state: running !important;
+}
+/* ===========================
+   ✅ FORZAR ANIMACIONES (por si main.css las pausó)
+   =========================== */
+.container *{
+  animation-play-state: running !important;
+}
+
+/* ===========================
+   ✨ BURBUJAS MÁS MÁGICAS
+   =========================== */
+.bubbles{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -10vmin;
+  width: 0.9vmin;
+  height: 0.9vmin;
+  border-radius: 50%;
+  background: rgba(180, 255, 255, 0.9);
+  filter: blur(0.2vmin);
+  animation: bubble-float 12s linear infinite;
+  opacity: 0;
+}
+
+.bubbles span.small{
+  width: 0.6vmin;
+  height: 0.6vmin;
+  opacity: 0.7;
+  animation-duration: 16s;
+}
+
+.bubbles span.tiny{
+  width: 0.35vmin;
+  height: 0.35vmin;
+  opacity: 0.55;
+  animation-duration: 22s;
+}
+
+@keyframes bubble-float{
+  0%{ transform: translateY(0) translateX(0); opacity: 0; }
+  20%{ opacity: 1; }
+  100%{ transform: translateY(-110vh) translateX(4vmin); opacity: 0; }
+}
+
+/* posiciones */
+.bubbles span:nth-child(1){ left: 4%;  animation-delay: 0s; }
+.bubbles span:nth-child(2){ left: 10%; animation-delay: 2s; }
+.bubbles span:nth-child(3){ left: 16%; animation-delay: 5s; }
+.bubbles span:nth-child(4){ left: 22%; animation-delay: 1s; }
+.bubbles span:nth-child(5){ left: 28%; animation-delay: 7s; }
+.bubbles span:nth-child(6){ left: 34%; animation-delay: 3s; }
+.bubbles span:nth-child(7){ left: 40%; animation-delay: 9s; }
+.bubbles span:nth-child(8){ left: 46%; animation-delay: 4s; }
+.bubbles span:nth-child(9){ left: 52%; animation-delay: 6s; }
+.bubbles span:nth-child(10){ left: 58%; animation-delay: 8s; }
+.bubbles span:nth-child(11){ left: 64%; animation-delay: 2.5s; }
+.bubbles span:nth-child(12){ left: 70%; animation-delay: 10s; }
+.bubbles span:nth-child(13){ left: 76%; animation-delay: 5.5s; }
+.bubbles span:nth-child(14){ left: 82%; animation-delay: 11s; }
+.bubbles span:nth-child(15){ left: 88%; animation-delay: 7.5s; }
+.bubbles span:nth-child(16){ left: 94%; animation-delay: 9.5s; }
+
+/* ===========================
+   🌿 PASTO: más cantidad disparejo (balanceado)
+   =========================== */
+.grass-pack{
+  bottom: 7vmin;
+  opacity: 0.9;
+}
+
+/* izquierda (3 grupos) */
+.gp-l1{ left: -30vmin !important; transform: scale(1.35) rotate(-48deg) rotateY(40deg); }
+.gp-l2{ left: -18vmin !important; transform: scale(1.05) rotate(-52deg) rotateY(35deg); opacity: 0.75; }
+.gp-l3{ left: -40vmin !important; transform: scale(0.85) rotate(-44deg) rotateY(45deg); opacity: 0.65; }
+
+/* derecha (3 grupos espejo) */
+.gp-r1{ left: 30vmin !important; transform: scale(1.35) rotate(-48deg) rotateY(40deg); }
+.gp-r2{ left: 18vmin !important; transform: scale(1.05) rotate(-52deg) rotateY(35deg); opacity: 0.75; }
+.gp-r3{ left: 40vmin !important; transform: scale(0.85) rotate(-44deg) rotateY(45deg); opacity: 0.65; }
+
+/* ===========================
+   ✅ SOLO 2 RAMITAS ALTAS
+   =========================== */
+.tall-blade{
+  position: absolute;
+  bottom: 6.5vmin;
+  width: 0.9vmin;
+  height: 48vmin;
+  background: linear-gradient(to top, rgba(0,0,0,0), #00b815 40%, #1aaa15);
+  border-radius: 2vmin;
+  filter: blur(0.15vmin);
+  opacity: 0.85;
+  z-index: 6;
+  transform-origin: bottom;
+  animation: tall-sway 3.5s ease-in-out infinite;
+}
+
+.tall-left{
+  left: -46vmin;
+  transform: rotate(-18deg);
+}
+
+.tall-right{
+  left: 46vmin;
+  transform: rotate(18deg);
+}
+
+@keyframes tall-sway{
+  0%,100%{ transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%{ transform: translateY(-0.6vmin) rotate(calc(var(--r, 0deg) + 2deg)); }
+}
+
+/* ===========================
+   🍃 HELECHOS A ESQUINAS (bien acomodados)
+   =========================== */
+.fern{
+  position: absolute;
+  bottom: -7vmin;   /* nacen abajo */
+  z-index: 5;
+  opacity: 0.95;
+  filter: blur(0.2vmin);
+}
+
+.fern .leaf{
+  height: 72vmin;   /* más largos */
+}
+
+/* 2 hacia arriba-izquierda */
+.fern-left-1{
+  left: -58vmin;
+  transform: scale(1.05) rotate(-22deg);
+}
+
+.fern-left-2{
+  left: -36vmin;
+  transform: scale(1.2) rotate(-32deg);
+}
+
+/* 2 hacia arriba-derecha (espejo) */
+.fern-right-1{
+  left: 36vmin;
+  transform: scale(1.2) rotate(32deg) rotateY(-180deg);
+}
+
+.fern-right-2{
+  left: 58vmin;
+  transform: scale(1.05) rotate(22deg) rotateY(-180deg);
+}
+
+/* ===========================
+   🐾 TOTORO EN ESQUINAS (tocando borde + salto leve)
+   =========================== */
+.totoro-run{
+  position: fixed;
+  width: 320px;
+  height: auto;
+  bottom: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.totoro-left{
+  left: 0;
+  animation: totoroHop 3.6s ease-in-out infinite;
+}
+
+.totoro-right{
+  right: 0;
+  animation: totoroHop 3.6s ease-in-out infinite;
+}
+
+@keyframes totoroHop{
+  0%, 70%, 100%{ transform: translateY(0); }
+  80%{ transform: translateY(-10px); }
+  90%{ transform: translateY(-4px); }
+}
+/* ↓↓↓ REDUCE EL PASTO LARGO IZQUIERDO ↓↓↓ */
+.long-g--0,
+.long-g--1 {
+  transform: scaleY(0.65) translateX(-2vmin);
+  opacity: 0.85;
+}
+/* 🌱 Pasto pequeño extra */
+.long-g--5,
+.long-g--6,
+.long-g--7 {
+  transform: scaleY(0.85);
+  opacity: 0.9;
+}
+/* ✅ Pausar solo mientras carga */
+body.not-loaded *{
+  animation-play-state: paused !important;
+}
+
+/* ✨ FX contenedor (encima del fondo, debajo de flores si quieres) */
+.fx{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 🫧 BURBUJAS RANDOM */
+.bubbles{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -12vh;
+  width: var(--sz, 0.7vmin);
+  height: var(--sz, 0.7vmin);
+  border-radius: 50%;
+  background: rgba(190, 255, 255, 0.75);
+  box-shadow: 0 0 1.3vmin rgba(180,255,255,0.8);
+  filter: blur(0.1vmin);
+  animation: bubbleUp var(--dur, 14s) linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+@keyframes bubbleUp{
+  0%{ transform: translateY(0) translateX(0); opacity: 0; }
+  10%{ opacity: 1; }
+  100%{
+    transform: translateY(-120vh) translateX(var(--dr, 0vmin));
+    opacity: 0;
+  }
+}
+
+/* 🪲 LUCIÉRNAGAS */
+.fireflies{
+  position: absolute;
+  inset: 0;
+}
+
+.fireflies span{
+  position: absolute;
+  width: var(--sz, 0.45vmin);
+  height: var(--sz, 0.45vmin);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,210,1), rgba(170,255,0,0.85) 55%, transparent 70%);
+  box-shadow: 0 0 1.8vmin rgba(170,255,0,0.85);
+  animation:
+    fly var(--dur, 8s) ease-in-out infinite,
+    blink var(--blink, 2.1s) ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+@keyframes fly{
+  0%,100%{ transform: translate(0,0); }
+  50%{ transform: translate(var(--dx, 6vmin), var(--dy, -10vmin)); }
+}
+
+@keyframes blink{
+  0%,100%{ opacity: 0.2; }
+  50%{ opacity: 1; }
+}
+
+/* ✅ Tus burbujitas extra (las de .extra) sin cambiar colores */
+.flower__light.extra{
+  opacity: 0.85;
+  transform: scale(0.9);
+}
+/* 🪲 LUCIÉRNAGAS DEL PASTO */
+.fireflies-ground{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30vmin;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.fireflies-ground span{
+  position: absolute;
+  width: var(--sz, 0.35vmin);
+  height: var(--sz, 0.35vmin);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,200,1), rgba(140,255,0,0.9) 55%, transparent 70%);
+  box-shadow: 0 0 1.4vmin rgba(150,255,0,0.85);
+  animation: ground-fly var(--dur, 7s) ease-in-out infinite,
+             blink var(--blink, 1.6s) ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+  filter: blur(0.1vmin);
+}
+
+@keyframes ground-fly{
+  0%,100%{ transform: translate(0,0); }
+  50%{ transform: translate(var(--dx, 3vmin), var(--dy, -4vmin)); }
+}
+/* =========================
+   FIX: pausar solo cuando body tiene not-loaded
+   ========================= */
+body.not-loaded * {
+  animation-play-state: paused !important;
+}
+
+/* =========================
+   FX (burbujas + luciérnagas aire)
+   ========================= */
+.fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -8vmin;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  filter: blur(0.15vmin);
+  background: rgba(145, 233, 255, 0.22);
+  box-shadow: 0 0 2vmin rgba(145, 233, 255, 0.25);
+  animation: bubbleUp var(--dur) linear var(--del) infinite;
+  transform: translateX(0);
+}
+
+@keyframes bubbleUp {
+  0%   { transform: translateX(0) translateY(0); opacity: 0; }
+  10%  { opacity: 1; }
+  70%  { opacity: 0.9; }
+  100% { transform: translateX(var(--dr)) translateY(-120vh); opacity: 0; }
+}
+
+.fireflies span {
+  position: absolute;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: rgba(255, 255, 180, 0.9);
+  box-shadow: 0 0 2.2vmin rgba(255, 255, 180, 0.55);
+  filter: blur(0.05vmin);
+  opacity: 0;
+  animation:
+    flyMove var(--dur) ease-in-out var(--del) infinite,
+    flyBlink var(--blink) ease-in-out var(--del) infinite;
+}
+
+@keyframes flyMove {
+  0%,100% { transform: translate(0, 0); }
+  50%     { transform: translate(var(--dx), var(--dy)); }
+}
+@keyframes flyBlink {
+  0%, 100% { opacity: 0.15; }
+  40%      { opacity: 0.95; }
+  60%      { opacity: 0.35; }
+}
+
+/* =========================
+   Luciérnagas EN EL PASTO
+   ========================= */
+.flowers { position: relative; z-index: 10; }
+
+.grass-fireflies {
+  position: absolute;
+  left: 50%;
+  bottom: 8vmin;            /* zona del pasto */
+  transform: translateX(-50%);
+  width: 110vmin;
+  height: 40vmin;
+  pointer-events: none;
+  z-index: 25;              /* arriba del pasto */
+}
+
+.grass-fireflies .gfly {
+  position: absolute;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: rgba(255, 255, 180, 0.95);
+  box-shadow: 0 0 1.8vmin rgba(255, 255, 180, 0.55);
+  opacity: 0;
+  filter: blur(0.03vmin);
+}
+
+.grass-fireflies .gfly.go {
+  animation: grassGlow var(--dur) ease-out var(--del) infinite;
+}
+
+@keyframes grassGlow {
+  0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  45%  { transform: translate(var(--dx), -3.5vmin) scale(1); opacity: 0.95; }
+  100% { transform: translate(calc(var(--dx) * 1.2), -9vmin) scale(0.9); opacity: 0; }
+}
+
+/* =========================
+   Ajustes: quitar “pasto gigante” de la izquierda (hacerlo más pequeño)
+   ========================= */
+.long-g--0 {
+  left: -34vmin !important;
+  bottom: -6vmin !important;
+  transform: scale(0.55) rotate(-2deg) !important;
+  opacity: 0.75;
+}
+
+/* =========================
+   4 helechos grandes (2 izq + 2 der)
+   ========================= */
+.flower__g-right--3 {
+  left: -18vmin !important;
+  transform: rotateY(-180deg) rotate(18deg) !important;
+  opacity: 0.9;
+}
+.flower__g-right--4 {
+  left: 14vmin !important;
+  transform: rotate(18deg) !important;
+  opacity: 0.9;
+}
+
+/* Para que apunten más hacia esquinas */
+.flower__g-right--1 { transform: rotate(22deg) !important; }
+.flower__g-right--2 { transform: rotateY(-180deg) rotate(22deg) !important; }
+
+/* =========================
+   Asegurar que no haya “totoro” encima
+   (si tu CSS lo tenía, esto lo oculta)
+   ========================= */
+.totoro-run, .totoro-left, .totoro-right { display: none !important; }
+/* =========================
+   FX (Bubbles + Fireflies)
+========================= */
+.fx{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bubbles, .fireflies{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -12vmin;
+  width: var(--sz, 1vmin);
+  height: var(--sz, 1vmin);
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  box-shadow: 0 0 2vmin rgba(120,255,255,.25);
+  transform: translateX(0);
+  animation: bubbleUp var(--dur, 14s) linear var(--del, 0s) infinite;
+}
+
+@keyframes bubbleUp{
+  0%   { transform: translateX(0) translateY(0); opacity: 0; }
+  10%  { opacity: .7; }
+  100% { transform: translateX(var(--dr, 0vmin)) translateY(-120vh); opacity: 0; }
+}
+
+.fireflies span{
+  position: absolute;
+  width: var(--sz, .4vmin);
+  height: var(--sz, .4vmin);
+  border-radius: 999px;
+  background: rgba(170,255,150,.65);
+  box-shadow: 0 0 1.2vmin rgba(170,255,150,.55);
+  animation:
+    flyMove var(--dur, 10s) ease-in-out var(--del, 0s) infinite,
+    flyBlink var(--blink, 2.2s) ease-in-out var(--del, 0s) infinite;
+}
+
+@keyframes flyMove{
+  0%   { transform: translate(0,0); }
+  50%  { transform: translate(var(--dx, 6vmin), var(--dy, -8vmin)); }
+  100% { transform: translate(0,0); }
+}
+@keyframes flyBlink{
+  0%,100%{ opacity:.25; }
+  50%{ opacity:1; }
+}
+
+/* =========================
+   Grass Fireflies (en el pasto)
+========================= */
+.flowers{ position: relative; }
+
+.grass-fireflies{
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120vmin;
+  height: 40vmin;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4; /* encima del pasto */
+}
+
+.grass-fireflies .gfly{
+  position: absolute;
+  width: var(--sz, .2vmin);
+  height: var(--sz, .2vmin);
+  border-radius: 999px;
+  background: rgba(170,255,150,.85);
+  box-shadow: 0 0 1.4vmin rgba(170,255,150,.6);
+  opacity: 0;
+}
+
+.grass-fireflies .gfly.go{
+  animation: grassFly var(--dur, 2s) ease-out var(--del, 0s) 1;
+}
+
+@keyframes grassFly{
+  0%{
+    transform: translate(0,0) scale(.9);
+    opacity: 0;
+  }
+  10%{ opacity: 1; }
+  100%{
+    transform: translate(var(--dx, 0vmin), calc(var(--lift, 14vmin) * -1)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   Ramita espejo (la que marcaste)
+========================= */
+.g-front-line-mirror{
+  position: absolute;
+  right: 2.5vmin;
+  bottom: 6vmin;
+  transform: rotate(28deg) rotateY(30deg);
+  z-index: 3;
+}
+
+.g-front-line-mirror__line{
+  width: 0.5vmin;
+  height: 40vmin;
+  background: linear-gradient(to top, transparent, #079097, transparent);
+  box-shadow: 0 0 2px rgba(7,144,151,.35);
+}
+/* =========================
+   🫧 BURBUJAS FLOTANDO
+========================= */
+.fx{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bubbles span{
+  position: absolute;
+  bottom: -10vmin;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(255,255,255,.9),
+    rgba(255,255,255,.15),
+    rgba(255,255,255,.05)
+  );
+  filter: blur(0.2vmin);
+  animation: bubble-float var(--dur) linear infinite;
+  animation-delay: var(--del);
+}
+
+@keyframes bubble-float{
+  0%{
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  10%{ opacity: 1; }
+  100%{
+    transform: translateX(var(--dr)) translateY(-120vh);
+    opacity: 0;
+  }
+}
+/* =========================================
+   🌿 PASTO ORIGINAL SIN HALO AZUL
+   (NO rompe profundidad)
+   ========================================= */
+
+/* quitar brillo externo, NO el gradiente */
+.flower__grass,
+.flower__grass__leaf,
+.long-g .leaf{
+  filter: none !important;
+}
+
+/* quitar glow externo sin tocar relleno */
+.flower__grass__leaf{
+  box-shadow: none !important;
+}
+
+/* NO TOCAR helechos */
+.flower__g-right,
+.flower__g-front,
+.flower__g-long{
+  filter: unset !important;
+}
+/* =========================================
+   🌿 HELECHOS COLOR PASTO (1 POR LADO)
+   ========================================= */
+.fern-pasto{
+  --c: #159faa;   /* mismo verde del pasto */
+  filter: none;
+}
+
+/* izquierda: apunta a la izquierda */
+.fern-pasto-left{
+  transform: scale(0.85) rotate(180deg) rotate(-18deg);
+  left: -12vmin;
+  bottom: -1.5vmin;
+}
+
+/* derecha: apunta a la derecha */
+.fern-pasto-right{
+  transform: scale(0.85) rotate(18deg);
+  right: -12vmin;
+  bottom: -1.5vmin;
+}
+
+.valentin-text{
+  position: absolute;
+  bottom: 6vmin;
+  width: 100%;
+  text-align: center;
+  font-size: 3.2vmin;
+
+  /* 🤍 BLANCO */
+  color: #ffffff;
+
+  /* ✨ brillo suave para que resalte en la noche */
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.6),
+    0 0 12px rgba(255,255,255,0.35);
+
+  letter-spacing: 0.35em;
+}
